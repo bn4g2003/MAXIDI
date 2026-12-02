@@ -1,21 +1,53 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { seedDatabase } from "./seed";
 
 export type SqlRow = Record<string, string | number | null>;
 
-const DB_DIR = path.join(process.cwd(), "data");
-const DB_PATH = path.join(DB_DIR, "maxidi.db");
+function resolveDbTarget(): { dbPath: string; useWal: boolean } {
+  const isServerless = Boolean(
+    process.env.VERCEL || process.env.VERCEL_ENV || process.env.AWS_LAMBDA_FUNCTION_NAME
+  );
+
+  if (!isServerless) {
+    const localDir = path.join(process.cwd(), "data");
+    try {
+      if (!fs.existsSync(localDir)) {
+        fs.mkdirSync(localDir, { recursive: true });
+      }
+      fs.accessSync(localDir, fs.constants.W_OK);
+      return { dbPath: path.join(localDir, "maxidi.db"), useWal: true };
+    } catch {
+      // Fall back to OS temp directory when cwd is read-only
+    }
+  }
+
+  const tmpDir = path.join(os.tmpdir(), "maxidi-data");
+  try {
+    if (!fs.existsSync(tmpDir)) {
+      fs.mkdirSync(tmpDir, { recursive: true });
+    }
+    fs.accessSync(tmpDir, fs.constants.W_OK);
+    return { dbPath: path.join(tmpDir, "maxidi.db"), useWal: false };
+  } catch {
+    return { dbPath: ":memory:", useWal: false };
+  }
+}
 
 declare global {
   var __maxidiDb: DatabaseSync | undefined;
   var __maxidiInitialized: boolean | undefined;
 }
 
-function createSchema(db: DatabaseSync) {
+function createSchema(db: DatabaseSync, useWal = true) {
+  try {
+    db.exec(useWal ? "PRAGMA journal_mode = WAL;" : "PRAGMA journal_mode = DELETE;");
+  } catch {
+    // Ignore journal_mode errors on in-memory or restricted filesystems
+  }
   db.exec(`
-    PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
 
     CREATE TABLE IF NOT EXISTS warehouses (
@@ -784,16 +816,29 @@ function dropAllTables(db: DatabaseSync) {
 }
 
 export function getDb(): DatabaseSync {
-  if (!fs.existsSync(DB_DIR)) {
-    fs.mkdirSync(DB_DIR, { recursive: true });
-  }
+  const { dbPath, useWal } = resolveDbTarget();
 
   if (!globalThis.__maxidiDb) {
-    globalThis.__maxidiDb = new DatabaseSync(DB_PATH);
+    try {
+      globalThis.__maxidiDb = new DatabaseSync(dbPath);
+    } catch {
+      globalThis.__maxidiDb = new DatabaseSync(":memory:");
+      globalThis.__maxidiInitialized = false;
+    }
+  }
+
+  // Verify initialized DB still has seeded tables (handles serverless /tmp cleanup)
+  if (globalThis.__maxidiInitialized) {
+    try {
+      const check = globalThis.__maxidiDb.prepare("SELECT COUNT(*) as cnt FROM warehouses").get() as { cnt: number };
+      if (check.cnt === 0) globalThis.__maxidiInitialized = false;
+    } catch {
+      globalThis.__maxidiInitialized = false;
+    }
   }
 
   if (!globalThis.__maxidiInitialized) {
-    createSchema(globalThis.__maxidiDb);
+    createSchema(globalThis.__maxidiDb, useWal);
     const oldWh = globalThis.__maxidiDb
       .prepare("SELECT COUNT(*) as cnt FROM warehouses WHERE id = 'WH-01'")
       .get() as { cnt: number };
@@ -803,11 +848,14 @@ export function getDb(): DatabaseSync {
     const countRow = globalThis.__maxidiDb
       .prepare("SELECT COUNT(*) as cnt FROM warehouses")
       .get() as { cnt: number };
+    const excelSupCnt = globalThis.__maxidiDb
+      .prepare("SELECT COUNT(*) as cnt FROM suppliers WHERE id = 'SUP-07'")
+      .get() as { cnt: number };
 
-    // Auto-upgrade legacy WH-01/WH-02 DB to unified WH1/WH2 + warehouse_zones
-    if (oldWh.cnt > 0 || (countRow.cnt > 0 && zoneCnt.cnt === 0)) {
+    // Auto-upgrade legacy DB or missing client Excel sample data
+    if (oldWh.cnt > 0 || (countRow.cnt > 0 && (zoneCnt.cnt === 0 || excelSupCnt.cnt === 0))) {
       dropAllTables(globalThis.__maxidiDb);
-      createSchema(globalThis.__maxidiDb);
+      createSchema(globalThis.__maxidiDb, useWal);
       seedDatabase(globalThis.__maxidiDb);
     } else if (countRow.cnt === 0) {
       seedDatabase(globalThis.__maxidiDb);

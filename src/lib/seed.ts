@@ -178,6 +178,12 @@ export function seedDatabase(db: DatabaseSync) {
     ["CAT-02-01", "FRZ-SEAFOOD", "Hải sản đông lạnh IQF", "CAT-02", 2, "Thực phẩm đông lạnh / Hải sản đông lạnh IQF", "Frozen -18°C"],
     ["CAT-03", "CHILLED-DAIRY", "Sữa & Chế phẩm lạnh", null, 1, "Sữa & Chế phẩm lạnh", "4°C"],
     ["CAT-04", "DRY", "Hàng khô & Gia vị", null, 1, "Hàng khô & Gia vị", "Ambient"],
+    ["CAT-05", "STAPLES", "Staples (Đồ khô thiết yếu)", "CAT-04", 2, "Hàng khô & Gia vị / Staples", "Ambient"],
+    ["CAT-06", "NOODLES", "Noodles and Pasta (Mì & Nui)", "CAT-04", 2, "Hàng khô & Gia vị / Noodles and Pasta", "Ambient"],
+    ["CAT-07", "INGREDIENTS", "Ingredients (Gia vị)", "CAT-04", 2, "Hàng khô & Gia vị / Ingredients", "Ambient"],
+    ["CAT-08", "BEVERAGES", "Non-Alcoholic Beverages (Đồ uống)", "CAT-04", 2, "Hàng khô & Gia vị / Non-Alcoholic Beverages", "Ambient"],
+    ["CAT-09", "SNACKS", "Salted snacks (Bánh snack)", "CAT-04", 2, "Hàng khô & Gia vị / Salted snacks", "Ambient"],
+    ["CAT-10", "CHILLED-PROC", "Chilled (Thực phẩm mát)", "CAT-01", 2, "Thực phẩm tươi sống / Chilled", "4°C"],
   ];
   for (const c of cats) insertCat.run(...c);
 
@@ -193,6 +199,13 @@ export function seedDatabase(db: DatabaseSync) {
     ["SUP-04", "NCC-VNM", "Công ty Sữa Tươi Thảo Nguyên", "0105556677", "Nguyễn Mai Hương", "0914 222 888", "thaonguyen@supplier.vn", "Mộc Châu, Sơn La", "Giao trước 06h00, nhiệt độ 2-4°C", 1, 95.8, 96.0, 1, "ACTIVE", now],
     ["SUP-05", "NCC-GVA", "Thực Phẩm Khô An Phú", "0311223344", "Hoàng Tuấn Kiệt", "0933 666 999", "anphu@supplier.vn", "Bình Chánh, TP. Hồ Chí Minh", "Pallet chuẩn, HSD > 80%", 3, 92.0, 89.5, 1, "ACTIVE", now],
     ["SUP-06", "NCC-VFR", "Nông Trại Xanh VinEco", "0108889991", "Đỗ Thu Trang", "0982 111 555", "vineco@supplier.vn", "Tam Đảo, Vĩnh Phúc", "Rau thủy canh đóng gói mã vạch", 1, 84.2, 86.0, 1, "ACTIVE", now],
+    ["SUP-07", "T070023", "CÔNG TY TNHH NEOFOOD", "0314070023", "Nguyễn Thanh Hải", "0903 700 023", "neofood@supplier.vn", "KCN Tân Bình, TP.HCM", "Giao kho theo đơn HO-PO, bao bì nguyên thùng", 2, 95.2, 96.0, 1, "ACTIVE", now],
+    ["SUP-08", "T090007", "CÔNG TY TNHH CHẾ BIẾN THỰC PHẨM MEKONG", "0314090007", "Trần Quốc Tuấn", "0909 900 007", "mekong@supplier.vn", "Cần Thơ", "Giao hàng khô pallet tiêu chuẩn", 2, 94.0, 95.5, 1, "ACTIVE", now],
+    ["SUP-09", "T010029", "CÔNG TY CỔ PHẦN FAMILY MEALS", "0314010029", "Lê Mỹ Linh", "0901 010 029", "familymeals@supplier.vn", "KCN Long Hậu, Long An", "Xe đông lạnh <= -18°C, kèm COA lô hàng", 1, 97.1, 96.8, 1, "ACTIVE", now],
+    ["SUP-10", "T020003", "CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI THỰC PHẨM BEVIN", "0314020003", "Phạm Gia Bảo", "0902 020 003", "bevin@supplier.vn", "Biên Hòa, Đồng Nai", "Xe lạnh 0-4°C, giao sáng trước 06h00", 1, 96.5, 97.0, 1, "ACTIVE", now],
+    ["SUP-11", "T050099", "CÔNG TY TNHH THỰC PHẨM ORION VINA", "3700500099", "Park Min Jun", "0905 050 099", "orion@supplier.vn", "KCN Mỹ Phước II, Bình Dương", "Thùng/Lốc nguyên đai, HSD > 75%", 2, 98.4, 98.0, 1, "ACTIVE", now],
+    ["SUP-12", "T080003", "CÔNG TY TNHH KIN WIN", "0314080003", "Võ Thành Công", "0908 080 003", "kinwin@supplier.vn", "Quận 12, TP.HCM", "Giao theo PO tổng miền Bắc/Nam", 2, 95.6, 94.8, 1, "ACTIVE", now],
+    ["SUP-13", "T210021", "CTY TNHH HOÀNG KIM GIA BẢO", "0314210021", "Hoàng Kim Long", "0907 210 021", "hoangkimgiabao@supplier.vn", "Bình Tân, TP.HCM", "Thùng 24 lon nguyên kiện", 2, 93.8, 92.5, 1, "ACTIVE", now],
   ];
   for (const s of sups) insertSup.run(...s);
 
@@ -292,6 +305,18 @@ export function seedDatabase(db: DatabaseSync) {
     ["PRD-14", "PLU-5001", "SKU-AM-001", "8936050050013", "Gạo ST25 Thượng Hạng Túi 5Kg", "CAT-04", "Hàng khô & Gia vị", "Túi", "1 Bao = 4 Túi", "SUP-05", "Thực Phẩm Khô An Phú", "STD-01", "QC-STD-VEG", 180, "Ambient", 185000, "ACTIVE"],
     ["PRD-15", "PLU-5002", "SKU-AM-002", "8936050050020", "Dầu Ăn Thực Vật Cao Cấp Chai 1L", "CAT-04", "Hàng khô & Gia vị", "Chai", "1 Thùng = 12 Chai", "SUP-05", "Thực Phẩm Khô An Phú", "STD-01", "QC-STD-VEG", 540, "Ambient", 54000, "ACTIVE"],
     ["PRD-16", "PLU-1006", "SKU-VG-006", "8936010010066", "Bơ Sáp 034 Lâm Đồng", "CAT-01-01-02", "Thực phẩm tươi sống / Rau củ quả / Củ quả Đà Lạt", "Kg", "1 Thùng = 12 Kg", "SUP-01", "HTX Nông Sản Đà Lạt GAP", "STD-01", "QC-STD-VEG", 6, "20°C", 65000, "LOCKED"],
+    ["PRD-17", "180046", "SKU-ST-180046", "8938501800461", "Đậu phộng 90g", "CAT-05", "Hàng khô & Gia vị / Staples", "THÙNG50", "1 Thùng = 50 Gói", "SUP-07", "CÔNG TY TNHH NEOFOOD", "STD-01", "QC-STD-VEG", 180, "Ambient", 450000, "ACTIVE"],
+    ["PRD-18", "180047", "SKU-ST-180047", "8938501800478", "Nấm mèo khô 30g", "CAT-05", "Hàng khô & Gia vị / Staples", "THÙNG50", "1 Thùng = 50 Gói", "SUP-07", "CÔNG TY TNHH NEOFOOD", "STD-01", "QC-STD-VEG", 365, "Ambient", 520000, "ACTIVE"],
+    ["PRD-19", "200044", "SKU-ND-200044", "8938502000440", "Nui ống dài Chefun 180g", "CAT-06", "Hàng khô & Gia vị / Noodles and Pasta", "THÙNG32", "1 Thùng = 32 Gói", "SUP-08", "CÔNG TY TNHH CHẾ BIẾN THỰC PHẨM MEKONG", "STD-01", "QC-STD-VEG", 365, "Ambient", 384000, "ACTIVE"],
+    ["PRD-20", "120058", "SKU-FZ-120058", "8938501200584", "Há cảo thịt 350g", "CAT-02", "Thực phẩm đông lạnh", "THUNG20", "1 Thùng = 20 Gói", "SUP-09", "CÔNG TY CỔ PHẦN FAMILY MEALS", "STD-03", "QC-STD-FRZ", 365, "Frozen -18°C", 680000, "ACTIVE"],
+    ["PRD-21", "120071", "SKU-FZ-120071", "8938501200713", "Há cảo tôm thịt 350g", "CAT-02", "Thực phẩm đông lạnh", "THUNG20", "1 Thùng = 20 Gói", "SUP-09", "CÔNG TY CỔ PHẦN FAMILY MEALS", "STD-03", "QC-STD-FRZ", 365, "Frozen -18°C", 760000, "ACTIVE"],
+    ["PRD-22", "130003", "SKU-CH-130003", "8938501300039", "Xúc xích Đức Bevin 500g", "CAT-10", "Thực phẩm tươi sống / Chilled", "THUNG30", "1 Thùng = 30 Gói", "SUP-10", "CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI THỰC PHẨM BEVIN", "STD-02", "QC-STD-MEAT", 45, "4°C", 1350000, "ACTIVE"],
+    ["PRD-23", "130055", "SKU-CH-130055", "8938501300558", "Cá viên Qmeal 200g", "CAT-10", "Thực phẩm tươi sống / Chilled", "RO50", "1 Rổ = 50 Gói", "SUP-10", "CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI THỰC PHẨM BEVIN", "STD-02", "QC-STD-MEAT", 30, "4°C", 950000, "ACTIVE"],
+    ["PRD-24", "140001", "SKU-SN-140001", "8936036720015", "OSTAR snack khoai tây vị tảo biển 31g", "CAT-09", "Hàng khô & Gia vị / Salted snacks", "LỐC100", "1 Lốc = 100 Gói", "SUP-11", "CÔNG TY TNHH THỰC PHẨM ORION VINA", "STD-01", "QC-STD-VEG", 180, "Ambient", 620000, "ACTIVE"],
+    ["PRD-25", "140004", "SKU-SN-140004", "8936036720046", "SWING Snack vị Bít tết NewYork 31gr", "CAT-09", "Hàng khô & Gia vị / Salted snacks", "LỐC100", "1 Lốc = 100 Gói", "SUP-11", "CÔNG TY TNHH THỰC PHẨM ORION VINA", "STD-01", "QC-STD-VEG", 180, "Ambient", 620000, "ACTIVE"],
+    ["PRD-26", "200010", "SKU-ND-200010", "8934563138165", "Mì Hảo Hảo tôm chua cay gói 75g", "CAT-06", "Hàng khô & Gia vị / Noodles and Pasta", "THUNG30", "1 Thùng = 30 Gói", "SUP-12", "CÔNG TY TNHH KIN WIN", "STD-01", "QC-STD-VEG", 180, "Ambient", 115000, "ACTIVE"],
+    ["PRD-27", "200015", "SKU-ND-200015", "8934563200152", "Mì Siukay hải sản 128g", "CAT-06", "Hàng khô & Gia vị / Noodles and Pasta", "THUNG24", "1 Thùng = 24 Gói", "SUP-12", "CÔNG TY TNHH KIN WIN", "STD-01", "QC-STD-VEG", 180, "Ambient", 264000, "ACTIVE"],
+    ["PRD-28", "320004", "SKU-BV-320004", "8850228000049", "Nước tăng lực Redbull lon 250ml", "CAT-08", "Hàng khô & Gia vị / Non-Alcoholic Beverages", "THUNG24", "1 Thùng = 24 Lon", "SUP-13", "CTY TNHH HOÀNG KIM GIA BẢO", "STD-04", "QC-STD-DAIRY", 365, "Ambient", 252000, "ACTIVE"],
   ];
   for (const p of prods) insertProd.run(...p, now);
 
@@ -316,6 +341,12 @@ export function seedDatabase(db: DatabaseSync) {
     ["PO-08", "PO-2026-0008", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-01", "HTX Nông Sản Đà Lạt GAP", "2026-12-01", "2026-12-02", "PARTIALLY_RECEIVED", 2, 600, 580, 580, 0, 17700000, "Phạm Thị Lan", "Trần Thị Thu Hà", "Đơn kho HCM đang chờ QC"],
     ["PO-09", "PO-2026-0009", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-03", "Thủy Hải Sản Biển Đông", "2026-12-02", "2026-12-03", "APPROVED", 1, 150, 0, 0, 0, 29700000, "Phạm Thị Lan", "Trần Thị Thu Hà", "Sẵn sàng gửi NCC"],
     ["PO-10", "PO-2026-0010", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-02", "Công ty CP MEATDeli Việt Nam", "2026-11-30", "2026-12-01", "COMPLETED", 1, 250, 250, 250, 250, 18500000, "Phạm Thị Lan", "Trần Thị Thu Hà", "Hoàn tất 100%"],
+    ["PO-11", "HO-PO00099670", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "SUP-07", "CÔNG TY TNHH NEOFOOD", "2026-12-02", "2026-12-03", "SENT_TO_SUPPLIER", 2, 85, 0, 0, 0, 42450000, "Phạm Thị Lan", "Nguyễn Minh Tuấn", "Đơn nhập đồ khô ĐN 03.12.26"],
+    ["PO-12", "HO-PO00099679", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "SUP-08", "CÔNG TY TNHH CHẾ BIẾN THỰC PHẨM MEKONG", "2026-12-02", "2026-12-03", "SUPPLIER_CONFIRMED", 1, 40, 40, 0, 0, 15360000, "Phạm Thị Lan", "Nguyễn Minh Tuấn", "Nui ống dài Chefun ĐN 03.12.26"],
+    ["PO-13", "HO-PO00100789", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-09", "CÔNG TY CỔ PHẦN FAMILY MEALS", "2026-12-02", "2026-12-03", "IN_TRANSIT", 2, 110, 110, 0, 0, 80400000, "Phạm Thị Lan", "Trần Thị Thu Hà", "Há cảo đông lạnh ĐN 03.12.26"],
+    ["PO-14", "HO-PO00101202", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "SUP-10", "CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI THỰC PHẨM BEVIN", "2026-12-02", "2026-12-03", "COMPLETED", 2, 240, 240, 240, 240, 252000000, "Phạm Thị Lan", "Nguyễn Minh Tuấn", "Xúc xích & Cá viên ĐN 03.12.26"],
+    ["PO-15", "HO-PO00101408", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-12", "CÔNG TY TNHH KIN WIN", "2026-12-02", "2026-12-03", "APPROVED", 2, 749, 0, 0, 0, 109528000, "Phạm Thị Lan", "Trần Thị Thu Hà", "Mì ăn liền ĐN 03.12.26"],
+    ["PO-16", "HO-PO00101426", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "SUP-13", "CTY TNHH HOÀNG KIM GIA BẢO", "2026-12-03", "2026-12-03", "PENDING_APPROVAL", 1, 494, 0, 0, 0, 124488000, "Phạm Thị Lan", null, "Redbull 250ml ĐN 03.12.26"],
   ];
   for (const p of pos) insertPo.run(...p, now);
 
@@ -336,6 +367,16 @@ export function seedDatabase(db: DatabaseSync) {
     ["POL-14", "PO-08", 2, "PRD-03", "PLU-1003", "Khoai tây Vàng Đà Lạt Size L", "Kg", 26000, 250, 250, 250, 0, 0, "Đang chờ QC tại WH2"],
     ["POL-15", "PO-09", 1, "PRD-09", "PLU-2004", "Cá Hồi Na Uy Fillet Tươi (Khay 300g)", "Khay", 198000, 150, 0, 0, 0, 0, ""],
     ["POL-16", "PO-10", 1, "PRD-06", "PLU-2001", "Thịt Ba Rọi Heo Mát MEATDeli (Khay 400g)", "Khay", 74000, 250, 250, 250, 250, 0, ""],
+    ["POL-17", "PO-11", 1, "PRD-17", "180046", "Đậu phộng 90g", "THÙNG50", 450000, 25, 0, 0, 0, 0, "lineid 310735"],
+    ["POL-18", "PO-11", 2, "PRD-18", "180047", "Nấm mèo khô 30g", "THÙNG50", 520000, 60, 0, 0, 0, 0, "lineid 310736"],
+    ["POL-19", "PO-12", 1, "PRD-19", "200044", "Nui ống dài Chefun 180g", "THÙNG32", 384000, 40, 40, 0, 0, 0, "lineid 310764"],
+    ["POL-20", "PO-13", 1, "PRD-20", "120058", "Há cảo thịt 350g", "THUNG20", 680000, 40, 40, 0, 0, 0, "lineid 314340"],
+    ["POL-21", "PO-13", 2, "PRD-21", "120071", "Há cảo tôm thịt 350g", "THUNG20", 760000, 70, 70, 0, 0, 0, "lineid 314341"],
+    ["POL-22", "PO-14", 1, "PRD-22", "130003", "Xúc xích Đức Bevin 500g", "THUNG30", 1350000, 60, 60, 60, 60, 0, "lineid 315562"],
+    ["POL-23", "PO-14", 2, "PRD-23", "130055", "Cá viên Qmeal 200g", "RO50", 950000, 180, 180, 180, 180, 0, "lineid 315564"],
+    ["POL-24", "PO-15", 1, "PRD-26", "200010", "Mì Hảo Hảo tôm chua cay gói 75g", "THUNG30", 115000, 592, 0, 0, 0, 0, "lineid 316300"],
+    ["POL-25", "PO-15", 2, "PRD-27", "200015", "Mì Siukay hải sản 128g", "THUNG24", 264000, 157, 0, 0, 0, 0, "lineid 316303"],
+    ["POL-26", "PO-16", 1, "PRD-28", "320004", "Nước tăng lực Redbull lon 250ml", "THUNG24", 252000, 494, 0, 0, 0, 0, "lineid 316396+316397"],
   ];
   for (const pl of poLines) insertPoLine.run(...pl);
 
@@ -380,6 +421,7 @@ export function seedDatabase(db: DatabaseSync) {
   insertRcv.run("RCV-02", "RCV-2026-0002", "PO-02", "PO-2026-0002", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "SUP-02", "Công ty CP MEATDeli Việt Nam", "Đặng Văn Nam", "2026-12-02 05:10", "SEND_QC", "PARTIAL_QC", 1, "Thiếu 20 khay Ba rọi so với PO (230/250)", "Đã báo Purchasing & NCC");
   insertRcv.run("RCV-03", "RCV-2026-0003", "PO-08", "PO-2026-0008", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-01", "HTX Nông Sản Đà Lạt GAP", "Trần Thị Thu Hà", "2026-12-02 05:45", "SEND_QC", "PENDING_QC", 1, "Cà chua xác nhận thiếu 20kg từ NCC", "Chờ QA HCM kiểm định");
   insertRcv.run("RCV-04", "RCV-2026-0004", "PO-10", "PO-2026-0010", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-02", "Công ty CP MEATDeli Việt Nam", "Trần Thị Thu Hà", "2026-12-01 05:30", "TEMP_PASS", "COMPLETED", 0, "", "Hoàn tất putaway");
+  insertRcv.run("RCV-05", "RCV-2026-0005", "PO-14", "HO-PO00101202", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "SUP-10", "CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI THỰC PHẨM BEVIN", "Đặng Văn Nam", "2026-12-02 06:20", "TEMP_PASS", "COMPLETED", 0, "", "Nhận đủ theo đơn HO-PO00101202 (Xúc xích & Cá viên)");
 
   const insertRcvLine = db.prepare(
     `INSERT INTO goods_receipt_lines (id, receipt_id, po_line_id, product_id, plu, product_name, uom, expected_qty, received_qty, sample_qty, lot_code, mfg_date, exp_date, temp_reading, variance_qty)
@@ -392,6 +434,8 @@ export function seedDatabase(db: DatabaseSync) {
   insertRcvLine.run("RCVL-05", "RCV-03", "POL-13", "PRD-01", "PLU-1001", "Cà chua Beef Đà Lạt Loại 1", "Kg", 350, 330, 8, "LOT-2612-005", "2026-12-01", "2026-12-08", "17.2°C", -20);
   insertRcvLine.run("RCVL-06", "RCV-03", "POL-14", "PRD-03", "PLU-1003", "Khoai tây Vàng Đà Lạt Size L", "Kg", 250, 250, 5, "LOT-2612-006", "2026-11-29", "2026-12-21", "19.0°C", 0);
   insertRcvLine.run("RCVL-07", "RCV-04", "POL-16", "PRD-06", "PLU-2001", "Thịt Ba Rọi Heo Mát MEATDeli (Khay 400g)", "Khay", 250, 250, 5, "LOT-2612-007", "2026-12-01", "2026-12-06", "2.3°C", 0);
+  insertRcvLine.run("RCVL-08", "RCV-05", "POL-22", "PRD-22", "130003", "Xúc xích Đức Bevin 500g", "THUNG30", 60, 60, 3, "LOT-2612-008", "2026-11-30", "2027-01-14", "3.1°C", 0);
+  insertRcvLine.run("RCVL-09", "RCV-05", "POL-23", "PRD-23", "130055", "Cá viên Qmeal 200g", "RO50", 180, 180, 5, "LOT-2612-009", "2026-11-30", "2026-12-30", "3.4°C", 0);
 
   const insertLot = db.prepare(
     `INSERT INTO lots (id, lot_code, product_id, plu, product_name, warehouse_id, warehouse_name, supplier_id, supplier_name, po_number, receipt_number, mfg_date, exp_date, initial_qty, qc_status, created_at)
@@ -404,6 +448,8 @@ export function seedDatabase(db: DatabaseSync) {
   insertLot.run("LOT-05", "LOT-2612-005", "PRD-01", "PLU-1001", "Cà chua Beef Đà Lạt Loại 1", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-01", "HTX Nông Sản Đà Lạt GAP", "PO-2026-0008", "RCV-2026-0003", "2026-12-01", "2026-12-08", 330, "PENDING_QC", now);
   insertLot.run("LOT-06", "LOT-2612-006", "PRD-03", "PLU-1003", "Khoai tây Vàng Đà Lạt Size L", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-01", "HTX Nông Sản Đà Lạt GAP", "PO-2026-0008", "RCV-2026-0003", "2026-11-29", "2026-12-21", 250, "PENDING_QC", now);
   insertLot.run("LOT-07", "LOT-2612-007", "PRD-06", "PLU-2001", "Thịt Ba Rọi Heo Mát MEATDeli (Khay 400g)", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "SUP-02", "Công ty CP MEATDeli Việt Nam", "PO-2026-0010", "RCV-2026-0004", "2026-12-01", "2026-12-06", 250, "PASSED", now);
+  insertLot.run("LOT-08", "LOT-2612-008", "PRD-22", "130003", "Xúc xích Đức Bevin 500g", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "SUP-10", "CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI THỰC PHẨM BEVIN", "HO-PO00101202", "RCV-2026-0005", "2026-11-30", "2027-01-14", 60, "PASSED", now);
+  insertLot.run("LOT-09", "LOT-2612-009", "PRD-23", "130055", "Cá viên Qmeal 200g", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "SUP-10", "CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI THỰC PHẨM BEVIN", "HO-PO00101202", "RCV-2026-0005", "2026-11-30", "2026-12-30", 180, "PASSED", now);
 
   const insertSample = db.prepare(
     `INSERT INTO samples (id, sample_code, warehouse_id, warehouse_name, receipt_number, qc_number, plu, product_name, lot_code, sample_qty, uom, sampled_by, sampled_at, result, notes)
@@ -426,6 +472,7 @@ export function seedDatabase(db: DatabaseSync) {
   insertQc.run("QC-04", "QC-2026-0004", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "RCV-02", "RCV-2026-0002", "PO-2026-0002", "SUP-02", "Công ty CP MEATDeli Việt Nam", "LOT-04", "LOT-2612-004", "PRD-07", "PLU-2002", "Thịt Nạc Dăm Heo Mát (Khay 500g)", "STD-02", "v3.1", "Nguyễn Thùy Linh", "HIGH", "IN_PROGRESS", "NONE", 150, 0, 0, "ERR-PK01", "Phát hiện một số khay hở màng seal, đang phân loại", null, "2026-12-02 09:30", null, 0);
   insertQc.run("QC-05", "QC-2026-0005", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "RCV-03", "RCV-2026-0003", "PO-2026-0008", "SUP-01", "HTX Nông Sản Đà Lạt GAP", "LOT-05", "LOT-2612-005", "PRD-01", "PLU-1001", "Cà chua Beef Đà Lạt Loại 1", "STD-01", "v2.0", "Lê Hồng Quang", "HIGH", "PENDING", "NONE", 330, 0, 0, null, null, null, "2026-12-02 10:00", null, 0);
   insertQc.run("QC-06", "QC-2026-0006", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "RCV-03", "RCV-2026-0003", "PO-2026-0008", "SUP-01", "HTX Nông Sản Đà Lạt GAP", "LOT-06", "LOT-2612-006", "PRD-03", "PLU-1003", "Khoai tây Vàng Đà Lạt Size L", "STD-01", "v2.0", "Lê Hồng Quang", "NORMAL", "PENDING", "NONE", 250, 0, 0, null, null, null, "2026-12-02 11:00", null, 0);
+  insertQc.run("QC-07", "QC-2026-0007", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "RCV-05", "RCV-2026-0005", "HO-PO00101202", "SUP-10", "CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI THỰC PHẨM BEVIN", "LOT-08", "LOT-2612-008", "PRD-22", "130003", "Xúc xích Đức Bevin 500g", "STD-02", "v3.1", "Nguyễn Thùy Linh", "NORMAL", "PASSED", "ACCEPT_ALL", 60, 60, 0, null, "Nhiệt độ 3.1°C, bao bì hút chân không đạt", "Lê Hồng Quang", "2026-12-02 09:00", "2026-12-02 07:30", 1);
 
   const insertQcRes = db.prepare(
     `INSERT INTO qc_results (id, qc_id, criterion_code, criterion_name, group_name, pass_threshold, measured_value, result, note)
@@ -472,6 +519,8 @@ export function seedDatabase(db: DatabaseSync) {
   insertInv.run("INV-05", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "LOC-101", "WH1-RCV-STAGE", "PRD-07", "PLU-2002", "Thịt Nạc Dăm Heo Mát (Khay 500g)", "Khay", "LOT-04", "LOT-2612-004", "2026-12-07", "PENDING_QC", 150, 0, 0, now);
   insertInv.run("INV-06", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "LOC-201", "WH2-RCV-STAGE", "PRD-01", "PLU-1001", "Cà chua Beef Đà Lạt Loại 1", "Kg", "LOT-05", "LOT-2612-005", "2026-12-08", "PENDING_QC", 330, 0, 0, now);
   insertInv.run("INV-07", "WH2", "WH2 — MAXIDI Ware House 2 (TP.HCM)", "LOC-202", "WH2-4C-A1-01", "PRD-06", "PLU-2001", "Thịt Ba Rọi Heo Mát MEATDeli (Khay 400g)", "Khay", "LOT-07", "LOT-2612-007", "2026-12-06", "AVAILABLE", 250, 50, 200, now);
+  insertInv.run("INV-08", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "LOC-103", "WH1-4C-A1-02", "PRD-22", "130003", "Xúc xích Đức Bevin 500g", "THUNG30", "LOT-08", "LOT-2612-008", "2027-01-14", "AVAILABLE", 60, 0, 60, now);
+  insertInv.run("INV-09", "WH1", "WH1 — MAXIDI Ware House 1 (Hà Nội)", "LOC-103", "WH1-4C-A1-02", "PRD-23", "130055", "Cá viên Qmeal 200g", "RO50", "LOT-09", "LOT-2612-009", "2026-12-30", "AVAILABLE", 180, 0, 180, now);
 
   const insertMov = db.prepare(
     `INSERT INTO stock_movements (id, movement_code, warehouse_id, warehouse_name, movement_type, ref_doc, plu, product_name, lot_code, from_location, to_location, qty, uom, actor_name, created_at)
